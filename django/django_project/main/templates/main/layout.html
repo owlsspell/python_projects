@@ -1,0 +1,31 @@
+{% load static%}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{% endblock%}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+  </head>
+  <body>
+    <aside>
+      <image src="{% static "main/img/fox.jpg" %}" alt="fox"/>
+      <span class="logo">Logo</span>
+      <h3>Navigation</h3>
+      <ul>
+        <a href="{% url 'home' %}"><i class="fa-regular fa-house"></i>Home</a>
+        <a href="{% url 'about' %}"><i class="fa-jelly fa-regular fa-user"></i>About</a>
+        <a href="{% url 'news_home' %}"><i class="fa-jelly fa-regular fa-newspaper"></i>News</a>
+        <a href=""><i class="fa-regular fa-paper-plane"></i>Contacts</a>
+        <a href="{% url 'create' %}"><button class="btn btn-info"><i class="fa-solid fa-plus"></i>Create article</button></a>
+      </ul>
+    </aside>
+    <main>
+      {% block content %}
+      {% endblock%}
+    </main>
+  </body>
+</html>
